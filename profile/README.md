@@ -5,7 +5,7 @@
 
 <p align="center">
   <img src="images/vision-demo-poster.jpg" width="900" alt="왼쪽 가상 공장, 오른쪽 관제 화면에서 이물질 불량이 검출된 모습">
-  <br><sub>왼쪽: 가상 DRAM 패키징 라인 · 오른쪽: 통합 관제 화면 (<a href="images/vision-demo.mp4">시연 영상 22초</a>)</sub>
+  <br><sub>왼쪽: 가상 DRAM 패키징 라인 · 오른쪽: 통합 관제 화면 </sub>
 </p>
 
 ---
