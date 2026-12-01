@@ -1,0 +1,22 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Noto Sans CJK KR","fontSize":"15px","primaryColor":"#ffffff","primaryBorderColor":"#6B93C4","primaryTextColor":"#2C3E50","lineColor":"#8A9BB0","edgeLabelBackground":"#FAFAF8"},"flowchart":{"padding":18,"nodeSpacing":40,"rankSpacing":70,"htmlLabels":true,"curve":"basis"}}}%%
+flowchart LR
+    SIM["<b>Factory Simulator</b><br/>가상 DRAM 패키징 라인<br/>Three.js"]
+    MQ(["<b>MQTT Broker</b><br/>Mosquitto"])
+    IMG[("<b>Image Storage</b>")]
+    PDM["<b>Predictive Maintenance</b><br/>진동 → 건강 점수<br/>관리도 + AutoEncoder"]
+    VIS["<b>Vision Inspection</b><br/>불량 검출 + Grad-CAM<br/>YOLOv8 · OpenVINO"]
+    OPS["<b>Factory Operations</b><br/>통합 관제 · Interlock<br/>FastAPI"]
+    DB[("<b>TimescaleDB</b>")]
+
+    SIM <-- "진동 · 라인 상태 ⇄ 정지 명령" --> MQ
+    SIM -- "제품 이미지" --> IMG
+    IMG --> VIS
+    MQ <--> PDM
+    MQ <--> VIS
+    MQ <-- "결과 · STOP/START" --> OPS
+    OPS --> DB
+
+    classDef core fill:#ffffff,stroke:#6B93C4,stroke-width:1.5px,color:#2C3E50
+    classDef infra fill:#EEF3F9,stroke:#2C3E50,stroke-width:1.5px,color:#2C3E50
+    class SIM,PDM,VIS,OPS core
+    class MQ,IMG,DB infra
